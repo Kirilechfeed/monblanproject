@@ -2,6 +2,12 @@
 import { onMounted, onUnmounted, ref } from "vue";
 import Header from "./components/header.vue";
 import ItemList from "./components/ItemList.vue";
+import VectorLeft from "@/assets/img/Vector 1.svg";
+import VectorRight from "@/assets/img/bg-2.svg";
+import GridIcon from "@/assets/img/grid.svg";
+import GridIconActive from "@/assets/img/grid_active.svg";
+import ListIcon from "@/assets/img/list.svg";
+import ListIconActive from "@/assets/img/list_active.svg";
 
 const mode = ref("list");
 const isMobile = ref(window.innerWidth < 769);
@@ -26,32 +32,18 @@ onUnmounted(() => {
 
 <template>
   <main class="main">
-    <img
-      class="main__image-left"
-      src="../src/assets/img/Vector 1.svg"
-      alt="main"
-    />
-    <img
-      class="main__image-right"
-      src="../src/assets/img/bg-2.svg"
-      alt="main"
-    />
+    <img class="main__image-left" :src="VectorLeft" alt="main" />
+    <img class="main__image-right" :src="VectorRight" alt="main" />
     <div class="main__content">
       <Header />
 
       <div v-if="!isMobile" class="controls">
         <button @click="mode = 'grid'" :class="{ active: mode === 'grid' }">
-          <img
-            :src="`../src/assets/img/${mode === 'grid' ? 'grid_active.svg' : 'grid.svg'}`"
-            alt="grid"
-          />
+          <img :src="mode === 'grid' ? GridIconActive : GridIcon" alt="grid" />
         </button>
 
         <button @click="mode = 'list'" :class="{ active: mode === 'list' }">
-          <img
-            :src="`../src/assets/img/${mode === 'list' ? 'list_active.svg' : 'list.svg'}`"
-            alt="list"
-          />
+          <img :src="mode === 'list' ? ListIconActive : ListIcon" alt="list" />
         </button>
       </div>
       <div class="item-list-container">

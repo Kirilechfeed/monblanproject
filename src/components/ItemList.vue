@@ -18,15 +18,9 @@
               { 'item-list__counts--grid': mode === 'grid' },
             ]"
           >
+            <span><img :src="likeIcon" alt="" />{{ item.countLikeDay }}</span>
             <span
-              ><img src="/src/assets/img/like.svg" alt="" />{{
-                item.countLikeDay
-              }}</span
-            >
-            <span
-              ><img src="/src/assets/img/comment.svg" alt="" />{{
-                item.countCommentDay
-              }}</span
+              ><img :src="commentIcon" alt="" />{{ item.countCommentDay }}</span
             >
           </div>
         </div>
@@ -38,15 +32,9 @@
               { 'item-list__counts--grid': mode === 'grid' },
             ]"
           >
+            <span><img :src="likeIcon" alt="" />{{ item.countLikeDay }}</span>
             <span
-              ><img src="/src/assets/img/like.svg" alt="" />{{
-                item.countLikeDay
-              }}</span
-            >
-            <span
-              ><img src="/src/assets/img/comment.svg" alt="" />{{
-                item.countCommentDay
-              }}</span
+              ><img :src="commentIcon" alt="" />{{ item.countCommentDay }}</span
             >
           </div>
         </div>
@@ -67,6 +55,8 @@
 
 <script setup>
 import { computed, ref } from "vue";
+import likeIcon from "@/assets/img/like.svg";
+import commentIcon from "@/assets/img/comment.svg";
 
 const props = defineProps({
   view: { type: String, default: "list" },
@@ -83,7 +73,7 @@ const items = ref([
     countDateLike: 67,
     countDateComment: 22,
     uploadDate: "11-04-2016",
-    img: "/src/assets/img/1.png",
+    img: new URL("../assets/img/1.png", import.meta.url).href,
   },
   {
     id: 2,
@@ -93,7 +83,7 @@ const items = ref([
     countDateLike: 67,
     countDateComment: 22,
     uploadDate: "11-04-2016",
-    img: "/src/assets/img/2.png",
+    img: new URL("../assets/img/2.png", import.meta.url).href,
   },
   {
     id: 3,
@@ -103,7 +93,7 @@ const items = ref([
     countDateLike: 67,
     countDateComment: 22,
     uploadDate: "11-04-2016",
-    img: "/src/assets/img/3.png",
+    img: new URL("../assets/img/3.png", import.meta.url).href,
   },
   {
     id: 4,
@@ -113,7 +103,7 @@ const items = ref([
     countDateLike: 67,
     countDateComment: 22,
     uploadDate: "11-04-2016",
-    img: "/src/assets/img/4.png",
+    img: new URL("../assets/img/4.png", import.meta.url).href,
   },
   {
     id: 5,
@@ -123,7 +113,7 @@ const items = ref([
     countDateLike: 67,
     countDateComment: 22,
     uploadDate: "11-04-2016",
-    img: "/src/assets/img/5.png",
+    img: new URL("../assets/img/5.png", import.meta.url).href,
   },
   {
     id: 6,
@@ -133,7 +123,7 @@ const items = ref([
     countDateLike: 67,
     countDateComment: 22,
     uploadDate: "11-04-2016",
-    img: "/src/assets/img/6.png",
+    img: new URL("../assets/img/6.png", import.meta.url).href,
   },
   {
     id: 7,
@@ -143,7 +133,7 @@ const items = ref([
     countDateLike: 67,
     countDateComment: 22,
     uploadDate: "11-04-2016",
-    img: "/src/assets/img/7.png",
+    img: new URL("../assets/img/7.png", import.meta.url).href,
   },
   {
     id: 8,
@@ -153,7 +143,7 @@ const items = ref([
     countDateLike: 67,
     countDateComment: 22,
     uploadDate: "11-04-2016",
-    img: "/src/assets/img/8.png",
+    img: new URL("../assets/img/8.png", import.meta.url).href,
   },
   {
     id: 9,
@@ -163,7 +153,7 @@ const items = ref([
     countDateLike: 67,
     countDateComment: 22,
     uploadDate: "11-04-2016",
-    img: "/src/assets/img/9.png",
+    img: new URL("../assets/img/9.png", import.meta.url).href,
   },
 ]);
 </script>

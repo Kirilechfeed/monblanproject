@@ -2,6 +2,7 @@
 import { ref } from "vue";
 import { VueDatePicker } from "@vuepic/vue-datepicker";
 import "@vuepic/vue-datepicker/dist/main.css";
+import Logo from "@/assets/img/Group 1.svg";
 const dateFrom = ref(null);
 const dateTo = ref(null);
 </script>
@@ -9,7 +10,7 @@ const dateTo = ref(null);
 <template>
   <header class="header">
     <div class="header-container">
-      <img class="header-logo" src="../assets/img/Group 1.svg" alt="" />
+      <img class="header-logo" :src="Logo" alt="" />
       <div class="header-container__content">
         <div class="header-container__title">
           <h3>monblanproject</h3>
